@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact - Beauty Salon</title>
   <link rel="stylesheet" href="salon.css">
 </head>
@@ -21,15 +22,14 @@
     </nav>
   </header>
 
-
-   <main>
-  <h2>Contact Us</h2>
+  <main>
+    <h2>Contact Us</h2>
 
   <h3>Get in Touch</h3>
 
   <p><strong>Phone:</strong> [05**********]</p>
 
-  <p><strong>Address:</strong>[makkah ... ]</p>
+  <p><strong>Address:</strong> [Makkah ... ]</p>
 
   <h3>Opening Hours</h3>
 
@@ -40,7 +40,7 @@
 
   <h3>Send Us a Message</h3>
 
-  <form>
+  <form onsubmit="return sendMessage()">
     <label for="name">Name</label>
     <input type="text" id="name" name="name" required>
 
@@ -56,9 +56,18 @@
   </main>
 
   <footer>
-  <p>  &copy; 2026 Beauty Salon </p> 
+  &copy; 2026 Beauty Salon
   </footer>
 
 </div>
+
+  <script>
+    function sendMessage() {
+      alert("Thank you! Your message has been sent.");
+      document.querySelector("form").reset();
+      return false;
+    }
+  </script>
+
 </body>
 </html>

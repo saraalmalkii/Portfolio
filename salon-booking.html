@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Booking - Beauty Salon</title>
   <link rel="stylesheet" href="salon.css">
 </head>
@@ -79,8 +80,8 @@
         return false;
       }
 
-      if (!/^[0-9]+$/.test(phone)) {
-        alert("Please enter numbers only in the phone number.");
+      if (!/^[0-9]{9,10}$/.test(phone)) {
+        alert("Please enter a valid phone number (9-10 digits, numbers only).");
         return false;
       }
 
@@ -100,9 +101,25 @@
         return false;
       }
 
+      var day = new Date(date + "T00:00:00").getDay();
+      var hour = parseInt(time.split(":")[0], 10);
+      var minutes = parseInt(time.split(":")[1], 10);
+      var opens = (day === 5) ? 16 : 10;
+      if (hour < opens || hour > 22 || (hour === 22 && minutes > 0)) {
+        alert("Please choose a time within opening hours (" +
+              (day === 5 ? "Friday: 4 PM to 10 PM" : "10 AM to 10 PM") + ").");
+        return false;
+      }
+
       alert("Thank you! Your appointment is booked.");
-      return true;
+      document.querySelector("form").reset();
+      return false;
     }
+
+    var t = new Date();
+    var m = ("0" + (t.getMonth() + 1)).slice(-2);
+    var d = ("0" + t.getDate()).slice(-2);
+    document.getElementById("date").min = t.getFullYear() + "-" + m + "-" + d;
 
     var s = new URLSearchParams(location.search).get("specialist");
     if (s) { document.getElementById("specialist").value = s; }
