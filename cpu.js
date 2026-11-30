@@ -96,7 +96,7 @@ let timeline = [], metrics = null, total = 0, cur = 0, timer = null, counter = 4
 function color(pid) {
   if (pid === "IDLE") return "#9aa3af";
   const i = procs.findIndex(p => p.pid === pid);
-  return "hsl(" + ((i * 57 + 200) % 360) + " 60% 45%)";
+  return "hsl(" + ((300 + (i * 23) % 80) % 360) + " 60% 45%)";
 }
 
 function renderInputs() {
@@ -214,3 +214,22 @@ $("resetBtn").onclick = () => { pause(); cur = 0; render(); };
 
 renderInputs();
 compute();
+
+(function () {
+  const root = document.documentElement;
+  const btn = document.getElementById("themeBtn");
+  function isDark() {
+    const t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function label() { btn.textContent = isDark() ? "الوضع الفاتح ☀️" : "الوضع الداكن 🌙"; }
+  try { const saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  label();
+  btn.addEventListener("click", function () {
+    const next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    label();
+  });
+})();

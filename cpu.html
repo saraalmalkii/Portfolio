@@ -4,9 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CPU Scheduling Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="cpu.css">
 </head>
 <body>
+<header>
+  <div class="wrap bar">
+    <a class="back" id="backLink" href="index.html">ساره المالكي &rarr;</a>
+    <button class="theme-btn" id="themeBtn" type="button">الوضع الداكن 🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
 <h1>CPU Scheduling Simulator</h1>
 
 <div class="card">
@@ -31,7 +42,7 @@
       </select>
     </label>
     <label id="qWrap">Quantum <input type="number" id="quantum" value="2" min="1"></label>
-    <span style="font-size:.8rem;color:#596273">Priority: smaller number = higher priority</span>
+    <span class="hint">Priority: smaller number = higher priority</span>
     <label>Speed <input type="range" id="speed" min="1" max="10" value="5"></label>
   </div>
   <div class="row">
@@ -59,6 +70,8 @@
   </div>
   <b id="avgs"></b>
 </div>
+
+</main>
 
 <script src="cpu.js"></script>
 </body>
