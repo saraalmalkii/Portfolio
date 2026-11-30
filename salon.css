@@ -1,3 +1,4 @@
+
 body {
   background-color: #f3f0e4;
   color: #2d2a1e;
@@ -59,8 +60,6 @@ th { background-color: #2f5233; color: #ffffff; }
 
 .floatright { float: right; margin: -20px -30px 15px 25px; }
 
-.gallery img { width: 30%; margin: 1.5%; }
-
 form label { display: block; margin-top: 12px; }
 form input, form select, form textarea { padding: 6px; width: 250px; }
 form button { margin-top: 15px; padding: 10px 22px; background-color: #4f7a3e; color: #ffffff; border: none; }
@@ -72,4 +71,18 @@ footer {
   text-align: center;
   font-size: .8em;
   padding: 15px;
+}
+
+#wrapper { max-width: none; margin: 0; min-height: 100vh; }
+body { background-color: #ffffff; }
+footer { position: static; }
+
+@media (max-width: 700px) {
+  header h1, nav { float: none; }
+  nav { padding-top: 12px; }
+  nav li { margin: 0 14px 0 0; display: inline-block; }
+  main { padding: 15px; }
+  .floatright { float: none; display: block; margin: -15px -15px 15px; max-width: calc(100% + 30px); width: calc(100% + 30px); }
+  table { display: block; overflow-x: auto; }
+  form input, form select, form textarea { width: 100%; box-sizing: border-box; }
 }
