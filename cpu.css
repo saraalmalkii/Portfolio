@@ -1,0 +1,19 @@
+body { font-family: Arial, sans-serif; background: #f4f6f9; color: #1d2430; max-width: 860px; margin: 0 auto; padding: 12px; }
+  h1 { font-size: 1.4rem; text-align: center; }
+  h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .card { background: #fff; border: 1px solid #d5dae2; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 8px; }
+  th, td { border: 1px solid #d5dae2; padding: 5px; text-align: center; font-size: .9rem; }
+  input, select { padding: 5px; border: 1px solid #b8c0cc; border-radius: 6px; width: 100%; }
+  button { padding: 7px 14px; border: 0; border-radius: 6px; background: #2b6cb0; color: #fff; cursor: pointer; }
+  button.del { background: #c53030; padding: 4px 9px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; align-items: flex-end; }
+  .row label { display: flex; flex-direction: column; gap: 3px; font-size: .85rem; }
+  .error { color: #c53030; font-size: .85rem; min-height: 1.2em; }
+  .gantt { display: flex; overflow-x: auto; min-height: 66px; }
+  .cell { flex: none; }
+  .block { height: 44px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; border-right: 1px solid #fff; }
+  .tick { font-size: .72rem; margin-top: 2px; }
+  .queue { display: flex; gap: 6px; flex-wrap: wrap; min-height: 32px; }
+  .chip { padding: 6px 12px; border-radius: 6px; color: #fff; font-weight: bold; font-size: .85rem; }
+  .scroll { overflow-x: auto; }
