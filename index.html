@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ساره المالكي | طالبة علوم حاسب</title>
 <meta name="description" content="الموقع الشخصي لساره عطية المالكي، طالبة علوم حاسب مهتمة بتطوير الويب.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ساره المالكي | طالبة علوم حاسب">
+<meta property="og:description" content="تعرف على مهاراتي ومشاريعي في تطوير الويب والبرمجة.">
+<meta property="og:image" content="https://saraalmalkii.github.io/saraalmalki/photo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -36,7 +40,7 @@
         <p class="lead">أصمم وأطوّر حلولاً تقنية تجمع بين الإبداع والكفاءة، وأواصل تنمية مهاراتي البرمجية في مجالات التقنية المختلفة.</p>
         <div class="btns">
           <a class="btn main" href="#projects">شاهد مشاريعي</a>
-          <a class="btn" href="#contact">تواصل معي</a>
+          <a class="btn" href="cv.pdf" download>حمّل سيرتي الذاتية</a>
         </div>
       </div>
       <img class="portrait" src="photo.png" alt="صورة ساره المالكي" width="300" height="300">
@@ -84,18 +88,43 @@
   <section id="projects">
     <div class="wrap">
       <h2>المشاريع</h2>
+      <div class="filters">
+        <button class="filter active" type="button" data-filter="all">الكل</button>
+        <button class="filter" type="button" data-filter="web">ويب</button>
+        <button class="filter" type="button" data-filter="python">Python</button>
+      </div>
       <div class="projects">
-        <article class="card project">
-          <div class="thumb">مشروع ١</div>
+        <article class="card project" data-category="web">
+          <div class="thumb" style="--c:#E0549A">
+            <div class="mock">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <div class="bar1"></div>
+              <div class="block"><div class="bar2"></div></div>
+              <div class="panels">
+                <div class="panel"><b>Beauty Salon</b><small>HTML • CSS</small></div>
+                <div class="panel"></div>
+              </div>
+            </div>
+          </div>
           <div class="body">
-            <h3>اسم المشروع الأول</h3>
-            <p>وصف قصير للمشروع وفكرته. عدّله بعد ما تنتهين منه.</p>
+            <h3>موقع صالون تجميل</h3>
+            <p>موقع لصالون تجميل يعرض الخدمات والأسعار وفريق العمل، مع صفحة لحجز المواعيد ومعلومات التواصل.</p>
             <div class="tags"><span>HTML</span><span>CSS</span></div>
-            <a class="link" href="#" target="_blank" rel="noopener">معاينة المشروع</a>
+            <a class="link" href="salon.html" target="_blank" rel="noopener">معاينة المشروع</a>
           </div>
         </article>
-        <article class="card project">
-          <div class="thumb">مشروع ٢</div>
+        <article class="card project" data-category="web">
+          <div class="thumb" style="--c:#B565E0">
+            <div class="mock">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <div class="bar1"></div>
+              <div class="block"><div class="bar2"></div></div>
+              <div class="panels">
+                <div class="panel"><b>مشروع ٢</b><small>JavaScript</small></div>
+                <div class="panel"></div>
+              </div>
+            </div>
+          </div>
           <div class="body">
             <h3>اسم المشروع الثاني</h3>
             <p>وصف قصير للمشروع وفكرته. عدّله بعد ما تنتهين منه.</p>
@@ -103,8 +132,18 @@
             <a class="link" href="#" target="_blank" rel="noopener">معاينة المشروع</a>
           </div>
         </article>
-        <article class="card project">
-          <div class="thumb">مشروع ٣</div>
+        <article class="card project" data-category="python">
+          <div class="thumb" style="--c:#F28DB2">
+            <div class="mock">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <div class="bar1"></div>
+              <div class="block"><div class="bar2"></div></div>
+              <div class="panels">
+                <div class="panel"><b>مشروع ٣</b><small>Python</small></div>
+                <div class="panel"></div>
+              </div>
+            </div>
+          </div>
           <div class="body">
             <h3>اسم المشروع الثالث</h3>
             <p>وصف قصير للمشروع وفكرته. عدّله بعد ما تنتهين منه.</p>
@@ -122,7 +161,8 @@
       <div class="card contact">
         <p>يسعدني تواصلكم للتعاون في المشاريع الطلابية، أو الهاكاثونات، أو تبادل الخبرات التقنية.</p>
         <div class="btns">
-          <a class="btn main" href="mailto:saraatiahalmalki@gmail.com">البريد الإلكتروني</a>
+          <a class="btn main" id="mailBtn" href="mailto:saraatiahalmalki@gmail.com">البريد الإلكتروني</a>
+          <button class="btn" id="copyBtn" type="button">نسخ البريد 📋</button>
           <a class="btn" href="#" target="_blank" rel="noopener">GitHub</a>
                     <a class="btn" href="https://www.linkedin.com/in/sara-almalki-02498935b" target="_blank" rel="noopener">LinkedIn</a>
         </div>
@@ -132,6 +172,8 @@
 </main>
 
 <footer><div class="wrap">© 2026 ساره عطية المالكي</div></footer>
+
+<div class="toast" id="toast" role="status">تم نسخ البريد</div>
 
 <script src="script.js"></script>
 </body>

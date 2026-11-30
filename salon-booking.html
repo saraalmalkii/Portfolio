@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking - Beauty Salon</title>
+  <link rel="stylesheet" href="salon.css">
+</head>
+<body>
+<div id="wrapper">
+
+  <header>
+    <h1>Beauty Salon</h1>
+    <nav>
+      <ul>
+        <li><a href="salon.html">Home</a></li>
+        <li><a href="salon-services.html">Services</a></li>
+        <li><a href="salon-team.html">Team</a></li>
+        <li><a href="salon-booking.html" class="current">Booking</a></li>
+        <li><a href="salon-contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Book an appointment</h2>
+
+    <form onsubmit="return checkForm()">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name">
+
+      <label for="phone">Phone</label>
+      <input type="text" id="phone" name="phone">
+
+      <label for="service">Service</label>
+      <select id="service" name="service">
+        <option>Haircut</option>
+        <option>Hair color</option>
+        <option>Blow-dry</option>
+        <option>Facial</option>
+        <option>Manicure</option>
+        <option>Pedicure</option>
+        <option>Makeup</option>
+      </select>
+
+      <label for="specialist">Specialist</label>
+      <select id="specialist" name="specialist">
+        <option>Any specialist</option>
+        <option>Dana</option>
+        <option>Noura</option>
+        <option>Lama</option>
+        <option>Reem</option>
+      </select>
+
+      <label for="date">Date</label>
+      <input type="date" id="date" name="date">
+
+      <label for="time">Time</label>
+      <input type="time" id="time" name="time">
+
+      <button type="submit">Book now</button>
+    </form>
+  </main>
+
+  <footer>
+    &copy; 2026 Beauty Salon
+  </footer>
+
+</div>
+
+  <script>
+    function checkForm() {
+      var name = document.getElementById("name").value.trim();
+      var phone = document.getElementById("phone").value.trim();
+      var date = document.getElementById("date").value;
+      var time = document.getElementById("time").value;
+
+      if (!/^[A-Za-z\u0600-\u06FF ]+$/.test(name)) {
+        alert("Please enter letters only in the name.");
+        return false;
+      }
+
+      if (!/^[0-9]+$/.test(phone)) {
+        alert("Please enter numbers only in the phone number.");
+        return false;
+      }
+
+      if (date === "") {
+        alert("Please choose a date.");
+        return false;
+      }
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (new Date(date + "T00:00:00") < today) {
+        alert("Please choose today's date or a later date.");
+        return false;
+      }
+
+      if (time === "") {
+        alert("Please choose a time.");
+        return false;
+      }
+
+      alert("Thank you! Your appointment is booked.");
+      return true;
+    }
+
+    var s = new URLSearchParams(location.search).get("specialist");
+    if (s) { document.getElementById("specialist").value = s; }
+  </script>
+
+</body>
+</html>
