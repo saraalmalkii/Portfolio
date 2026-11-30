@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU Scheduling Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cpu.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="back" id="backLink" href="index.html">ساره المالكي &rarr;</a>
+    <button class="theme-btn" id="themeBtn" type="button">الوضع الداكن 🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+<h1>CPU Scheduling Simulator</h1>
+
+<div class="card">
+  <h2>1. Processes</h2>
+  <table id="procTable">
+    <thead><tr><th>PID</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <button id="addBtn">+ Add process</button>
+  <div id="error" class="error"></div>
+</div>
+
+<div class="card">
+  <h2>2. Settings</h2>
+  <div class="row">
+    <label>Algorithm
+      <select id="algo">
+        <option value="FCFS">FCFS</option>
+        <option value="SJF">SJF (non-preemptive)</option>
+        <option value="PR">Priority (non-preemptive)</option>
+        <option value="RR">Round Robin</option>
+      </select>
+    </label>
+    <label id="qWrap">Quantum <input type="number" id="quantum" value="2" min="1"></label>
+    <span class="hint">Priority: smaller number = higher priority</span>
+    <label>Speed <input type="range" id="speed" min="1" max="10" value="5"></label>
+  </div>
+  <div class="row">
+    <button id="stepBtn">Step</button>
+    <button id="playBtn">Play</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>3. Gantt Chart</h2>
+  <p>Time: <b id="timeLbl">0</b> / <span id="totalLbl">0</span> &nbsp;|&nbsp; Running: <b id="runLbl">-</b></p>
+  <div id="gantt" class="gantt"></div>
+  <h2 style="margin-top:14px">Ready Queue</h2>
+  <div id="queue" class="queue"></div>
+</div>
+
+<div class="card">
+  <h2>4. Results</h2>
+  <div class="scroll">
+    <table id="results">
+      <thead><tr><th>PID</th><th>Arrival</th><th>Burst</th><th>Priority</th><th>Finish</th><th>Turnaround</th><th>Waiting</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <b id="avgs"></b>
+</div>
+
+</main>
+
+<script src="cpu.js"></script>
+</body>
+</html>
