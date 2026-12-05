@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مؤقت المذاكرة | ساره المالكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --primary:#B03A6B; --primary-hover:#932C58; --on-primary:#FFFFFF;
+  --soft:#FBD3E2; --soft-2:#FDE9F1;
+  --bg:#FFF6F9; --surface:#FFFFFF; --border:#F4D3E0;
+  --text:#2E1223; --muted:#6E4A5F; --danger:#C0264F;
+  --radius:28px; --shadow:0 10px 30px rgba(120,40,80,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --primary:#F8BBD0; --primary-hover:#FBD3E2; --on-primary:#2B1020;
+    --soft:rgba(248,187,208,.14); --soft-2:rgba(248,187,208,.08);
+    --bg:#1E0D18; --surface:#2A1424; --border:#43233A;
+    --text:#FFF0F5; --muted:#D2AFC2; --danger:#FF8FAE; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --primary:#F8BBD0; --primary-hover:#FBD3E2; --on-primary:#2B1020;
+  --soft:rgba(248,187,208,.14); --soft-2:rgba(248,187,208,.08);
+  --bg:#1E0D18; --surface:#2A1424; --border:#43233A;
+  --text:#FFF0F5; --muted:#D2AFC2; --danger:#FF8FAE; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Readex Pro",Tahoma,"Segoe UI",sans-serif;line-height:1.8;transition:background .3s,color .3s;padding-bottom:calc(3rem + env(safe-area-inset-bottom,0px))}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(560px,100% - 2rem);margin-inline:auto}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:8px}
+header{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.back{color:var(--primary);font-weight:700;font-size:1.1rem}
+.theme-btn{font:inherit;font-size:.85rem;cursor:pointer;background:transparent;color:var(--text);border:2px solid var(--primary);border-radius:999px;padding:.35rem .9rem}
+h1{font-size:clamp(1.8rem,6vw,2.4rem);font-weight:700;text-align:center;margin:2rem 0 .25rem}
+.sub{text-align:center;color:var(--muted);margin:0 0 1.5rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+h2{font-size:1.1rem;font-weight:700;color:var(--primary);margin:0 0 .75rem}
+.modes{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.mode{font:inherit;font-size:.9rem;cursor:pointer;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:.35rem 1.1rem}
+.mode.active{background:var(--primary);color:var(--on-primary);border-color:var(--primary);font-weight:600}
+.ring{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:0 auto 1.5rem}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .track{stroke:var(--soft)}
+.ring .prog{stroke:var(--primary);stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.time b{font-size:clamp(2.4rem,12vw,3.4rem);font-weight:700;letter-spacing:.03em;direction:ltr;font-variant-numeric:tabular-nums}
+.time span{color:var(--muted);font-size:.9rem}
+.controls{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;cursor:pointer;padding:.7rem 1.6rem;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:transform .2s,background .2s}
+.btn.main{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn.main:hover{background:var(--primary-hover)}
+.btn:hover{transform:translateY(-2px)}
+.stats{display:flex;justify-content:center;gap:2rem;margin-top:1.25rem;color:var(--muted);font-size:.9rem}
+.stats b{color:var(--primary);font-size:1.2rem}
+.add{display:flex;gap:.6rem;margin-bottom:1rem}
+.add input{flex:1;min-width:0;font:inherit;padding:.6rem 1rem;border-radius:14px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+.add .btn{padding:.6rem 1.2rem}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+li{display:flex;align-items:center;gap:.75rem;padding:.6rem .9rem;border:1px solid var(--border);border-radius:14px;background:var(--bg)}
+li input{width:1.2rem;height:1.2rem;accent-color:var(--primary);flex:none}
+li span{flex:1;word-break:break-word}
+li.done span{text-decoration:line-through;color:var(--muted)}
+li button{font:inherit;cursor:pointer;color:var(--danger);background:transparent;border:1px solid var(--danger);border-radius:10px;padding:.1rem .6rem}
+li button:hover{background:var(--danger);color:var(--on-primary)}
+.empty{text-align:center;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="back" id="backLink" href="index.html">&rarr; ساره المالكي</a>
+    <button class="theme-btn" id="themeBtn" type="button">الوضع الداكن 🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>مؤقت المذاكرة</h1>
+  <p class="sub">ركّز ٢٥ دقيقة، ثم خذ استراحة قصيرة</p>
+
+  <section class="card">
+    <div class="modes" id="modes">
+      <button class="mode active" type="button" data-mode="focus">تركيز</button>
+      <button class="mode" type="button" data-mode="short">استراحة قصيرة</button>
+      <button class="mode" type="button" data-mode="long">استراحة طويلة</button>
+    </div>
+    <div class="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="track" cx="60" cy="60" r="54"></circle>
+        <circle class="prog" id="prog" cx="60" cy="60" r="54"></circle>
+      </svg>
+      <div class="time">
+        <b id="clock" role="timer">25:00</b>
+        <span id="label">وقت التركيز</span>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn main" id="toggle" type="button">ابدأ</button>
+      <button class="btn" id="reset" type="button">إعادة</button>
+    </div>
+    <div class="stats">
+      <div><b id="count">0</b> جلسة مكتملة</div>
+      <div><b id="minutes">0</b> دقيقة تركيز</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>مهامي</h2>
+    <form class="add" id="addForm">
+      <input id="taskInput" type="text" placeholder="اكتبي مهمة جديدة" maxlength="80" autocomplete="off" aria-label="مهمة جديدة">
+      <button class="btn main" type="submit">إضافة</button>
+    </form>
+    <ul id="tasks"></ul>
+    <p class="empty" id="empty">ما فيه مهام للحين</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var DURATIONS = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
+  var LABELS = { focus: "وقت التركيز", short: "وقت الاستراحة", long: "استراحة طويلة" };
+  var CIRC = 2 * Math.PI * 54;
+
+  var clock = document.getElementById("clock");
+  var label = document.getElementById("label");
+  var prog = document.getElementById("prog");
+  var toggle = document.getElementById("toggle");
+  var countEl = document.getElementById("count");
+  var minutesEl = document.getElementById("minutes");
+  var modeBtns = document.querySelectorAll(".mode");
+
+  var mode = "focus";
+  var remaining = DURATIONS.focus;
+  var endAt = 0;
+  var timer = null;
+  var completed = 0;
+  var focusMinutes = 0;
+
+  prog.style.strokeDasharray = CIRC;
+
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+  function render() {
+    var m = Math.floor(remaining / 60);
+    var s = remaining % 60;
+    var text = pad(m) + ":" + pad(s);
+    clock.textContent = text;
+    label.textContent = LABELS[mode];
+    prog.style.strokeDashoffset = CIRC * (1 - remaining / DURATIONS[mode]);
+    document.title = (timer ? text + " | " : "") + "مؤقت المذاكرة";
+    countEl.textContent = completed;
+    minutesEl.textContent = focusMinutes;
+    modeBtns.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-mode") === mode); });
+    toggle.textContent = timer ? "إيقاف مؤقت" : "ابدأ";
+  }
+
+  function beep() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      var ctx = new Ctx();
+      [0, 0.25, 0.5].forEach(function (t) {
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.frequency.value = 880;
+        g.gain.value = 0.15;
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(ctx.currentTime + t);
+        o.stop(ctx.currentTime + t + 0.15);
+      });
+    } catch (e) {}
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function setMode(next) {
+    stop();
+    mode = next;
+    remaining = DURATIONS[mode];
+    render();
+  }
+
+  function finish() {
+    stop();
+    beep();
+    if (mode === "focus") {
+      completed++;
+      focusMinutes += DURATIONS.focus / 60;
+      setMode(completed % 4 === 0 ? "long" : "short");
+    } else {
+      setMode("focus");
+    }
+  }
+
+  function tick() {
+    remaining = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+    if (remaining <= 0) { remaining = 0; render(); finish(); return; }
+    render();
+  }
+
+  toggle.addEventListener("click", function () {
+    if (timer) { stop(); render(); return; }
+    endAt = Date.now() + remaining * 1000;
+    timer = setInterval(tick, 250);
+    render();
+  });
+
+  document.getElementById("reset").addEventListener("click", function () { setMode(mode); });
+
+  modeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+  });
+
+  var form = document.getElementById("addForm");
+  var input = document.getElementById("taskInput");
+  var list = document.getElementById("tasks");
+  var empty = document.getElementById("empty");
+  var tasks = [];
+
+  try { tasks = JSON.parse(localStorage.getItem("study-tasks")) || []; } catch (e) { tasks = []; }
+
+  function save() {
+    try { localStorage.setItem("study-tasks", JSON.stringify(tasks)); } catch (e) {}
+  }
+
+  function renderTasks() {
+    list.innerHTML = "";
+    tasks.forEach(function (t, i) {
+      var li = document.createElement("li");
+      if (t.done) li.className = "done";
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = t.done;
+      cb.setAttribute("aria-label", "إنجاز المهمة");
+      cb.addEventListener("change", function () { tasks[i].done = cb.checked; save(); renderTasks(); });
+      var sp = document.createElement("span");
+      sp.textContent = t.text;
+      var del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "حذف";
+      del.addEventListener("click", function () { tasks.splice(i, 1); save(); renderTasks(); });
+      li.appendChild(cb);
+      li.appendChild(sp);
+      li.appendChild(del);
+      list.appendChild(li);
+    });
+    empty.style.display = tasks.length ? "none" : "block";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text) return;
+    tasks.push({ text: text, done: false });
+    input.value = "";
+    save();
+    renderTasks();
+  });
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  function isDark() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function themeLabel() { themeBtn.textContent = isDark() ? "الوضع الفاتح ☀️" : "الوضع الداكن 🌙"; }
+  try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  themeLabel();
+  themeBtn.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    themeLabel();
+  });
+
+  render();
+  renderTasks();
+})();
+</script>
+</body>
+</html>
