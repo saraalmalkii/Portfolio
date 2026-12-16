@@ -17,16 +17,19 @@
 <body>
 <header>
   <div class="wrap bar">
-    <a href="#home" class="logo">ساره المالكي</a>
+    <a href="#home" class="logo" data-en="Sara Almalki">ساره المالكي</a>
     <nav aria-label="التنقل الرئيسي">
       <ul>
-        <li><a href="#about">عنّي</a></li>
-        <li><a href="#skills">المهارات</a></li>
-        <li><a href="#projects">المشاريع</a></li>
-        <li><a href="#contact">التواصل</a></li>
+        <li><a href="#about" data-en="About">عنّي</a></li>
+        <li><a href="#skills" data-en="Skills">المهارات</a></li>
+        <li><a href="#projects" data-en="Projects">المشاريع</a></li>
+        <li><a href="#contact" data-en="Contact">التواصل</a></li>
       </ul>
     </nav>
-    <button class="theme-btn" id="themeBtn" type="button">الوضع الداكن 🌙</button>
+    <div class="tools">
+      <button class="theme-btn" id="langBtn" type="button" aria-label="Language">EN</button>
+      <button class="theme-btn" id="themeBtn" type="button">الوضع الداكن 🌙</button>
+    </div>
   </div>
 </header>
 
@@ -34,13 +37,13 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="badge">أهلاً بك في موقعي</span>
-        <h1>ساره عطية المالكي</h1>
-        <p class="tagline">طالبة علوم حاسب مهتمة بتطوير الويب</p>
-        <p class="lead">أصمم وأطوّر حلولاً تقنية تجمع بين الإبداع والكفاءة، وأواصل تنمية مهاراتي البرمجية في مجالات التقنية المختلفة.</p>
+        <span class="badge" data-en="Welcome to my website">أهلاً بك في موقعي</span>
+        <h1 data-en="Sara Atiah Almalki">ساره عطية المالكي</h1>
+        <p class="tagline" data-en="Computer science student interested in web development">طالبة علوم حاسب مهتمة بتطوير الويب</p>
+        <p class="lead" data-en="I design and develop technical solutions that combine creativity and efficiency, and I keep growing my programming skills across different areas of technology.">أصمم وأطوّر حلولاً تقنية تجمع بين الإبداع والكفاءة، وأواصل تنمية مهاراتي البرمجية في مجالات التقنية المختلفة.</p>
         <div class="btns">
-          <a class="btn main" href="#projects">شاهد مشاريعي</a>
-          <a class="btn" href="cv.pdf" target="_blank" rel="noopener">حمّل سيرتي الذاتية</a>
+          <a class="btn main" href="#projects" data-en="View my projects">شاهد مشاريعي</a>
+          <a class="btn" href="cv.pdf" target="_blank" rel="noopener" data-en="Download my CV">حمّل سيرتي الذاتية</a>
         </div>
       </div>
       <img class="portrait" src="photo.png" alt="صورة ساره المالكي" width="300" height="300">
@@ -49,23 +52,23 @@
 
   <section id="about">
     <div class="wrap">
-      <h2>عنّي</h2>
+      <h2 data-en="About">عنّي</h2>
       <div class="bento">
         <article class="card wide">
-          <h3>نبذة مختصرة</h3>
-          <p>طالبة علوم حاسب مهتمة بتطوير الويب وتصميم وتطوير الحلول التقنية، وأسعى إلى تنمية مهاراتي البرمجية واكتساب خبرات جديدة في مختلف مجالات التقنية. أطمح إلى توظيف معرفتي في بناء مشاريع مبتكرة وتطوير حلول تجمع بين الإبداع والكفاءة.</p>
+          <h3 data-en="Brief summary">نبذة مختصرة</h3>
+          <p data-en="Computer science student interested in web development and in designing and building technical solutions. I strive to grow my programming skills and gain new experience across different areas of technology. I aspire to apply my knowledge to build innovative projects and develop solutions that combine creativity and efficiency.">طالبة علوم حاسب مهتمة بتطوير الويب وتصميم وتطوير الحلول التقنية، وأسعى إلى تنمية مهاراتي البرمجية واكتساب خبرات جديدة في مختلف مجالات التقنية. أطمح إلى توظيف معرفتي في بناء مشاريع مبتكرة وتطوير حلول تجمع بين الإبداع والكفاءة.</p>
         </article>
         <article class="card">
-          <h3>التخصص</h3>
-          <p>علوم الحاسب</p>
+          <h3 data-en="Major">التخصص</h3>
+          <p data-en="Computer Science">علوم الحاسب</p>
         </article>
         <article class="card">
-          <h3>اهتماماتي</h3>
-          <p>تطوير الويب، تصميم الواجهات، وبناء الحلول التقنية.</p>
+          <h3 data-en="Interests">اهتماماتي</h3>
+          <p data-en="Web development, interface design, and building technical solutions.">تطوير الويب، تصميم الواجهات، وبناء الحلول التقنية.</p>
         </article>
         <article class="card wide">
-          <h3>طموحي</h3>
-          <p>بناء مشاريع مبتكرة توظّف ما أتعلمه وتفيد الناس.</p>
+          <h3 data-en="Ambition">طموحي</h3>
+          <p data-en="Building innovative projects that put what I learn to use and benefit people.">بناء مشاريع مبتكرة توظّف ما أتعلمه وتفيد الناس.</p>
         </article>
       </div>
     </div>
@@ -73,7 +76,7 @@
 
   <section id="skills">
     <div class="wrap">
-      <h2>المهارات</h2>
+      <h2 data-en="Skills">المهارات</h2>
       <div class="chips">
         <span class="chip">HTML5</span>
         <span class="chip">CSS3</span>
@@ -87,29 +90,29 @@
 
   <section id="projects">
     <div class="wrap">
-      <h2>المشاريع</h2>
+      <h2 data-en="Projects">المشاريع</h2>
       <div class="filters">
-        <button class="filter active" type="button" data-filter="all">الكل</button>
-        <button class="filter" type="button" data-filter="web">ويب</button>
+        <button class="filter active" type="button" data-filter="all" data-en="All">الكل</button>
+        <button class="filter" type="button" data-filter="web" data-en="Web">ويب</button>
       </div>
       <div class="projects">
         <article class="card project" data-category="web">
-          <div class="thumb" style="--c:#E0549A">
+          <div class="thumb" style="--c:#D94F70">
             <div class="mock">
               <div class="dots"><i></i><i></i><i></i></div>
               <div class="bar1"></div>
               <div class="block"><div class="bar2"></div></div>
               <div class="panels">
-                <div class="panel"><b>Beauty Salon</b><small>HTML • CSS</small></div>
+                <div class="panel"><b>SmartPark</b><small>Smart Parking</small></div>
                 <div class="panel"></div>
               </div>
             </div>
           </div>
           <div class="body">
-            <h3>موقع صالون تجميل</h3>
-            <p>موقع لصالون تجميل يعرض الخدمات والأسعار وفريق العمل، مع صفحة لحجز المواعيد ومعلومات التواصل.</p>
-            <div class="tags"><span>HTML</span><span>CSS</span></div>
-            <a class="link" href="salon.html" target="_blank" rel="noopener">معاينة المشروع</a>
+            <h3>SmartPark</h3>
+            <p data-en="A university parking management system: it shows students parking availability and lets them reserve spots, staff update spot status, and admins manage spots and users.">نظام لإدارة المواقف الجامعية: يعرض للطلاب حالة المواقف ويتيح لهم حجزها، ويحدّث الموظف حالة المواقف، ويدير المسؤول المواقف والمستخدمين.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <a class="link" href="https://smart-park-sdfm.vercel.app/login" target="_blank" rel="noopener" data-en="View project">معاينة المشروع</a>
           </div>
         </article>
         <article class="card project" data-category="web">
@@ -125,10 +128,10 @@
             </div>
           </div>
           <div class="body">
-            <h3>محاكي جدولة المعالج</h3>
-            <p>أداة تفاعلية تحاكي خوارزميات جدولة المعالج FCFS وSJF وPriority وRound Robin، وتعرض مخطط جانت وطابور الجاهزية ونتائج الانتظار والدوران.</p>
+            <h3 data-en="CPU Scheduling Simulator">محاكي جدولة المعالج</h3>
+            <p data-en="An interactive tool that simulates the CPU scheduling algorithms FCFS, SJF, Priority and Round Robin, and displays the Gantt chart, the ready queue, and the waiting and turnaround results.">أداة تفاعلية تحاكي خوارزميات جدولة المعالج FCFS وSJF وPriority وRound Robin، وتعرض مخطط جانت وطابور الجاهزية ونتائج الانتظار والدوران.</p>
             <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <a class="link" href="cpu.html" target="_blank" rel="noopener">معاينة المشروع</a>
+            <a class="link" href="cpu.html" target="_blank" rel="noopener" data-en="View project">معاينة المشروع</a>
           </div>
         </article>
         <article class="card project" data-category="web">
@@ -144,29 +147,29 @@
             </div>
           </div>
           <div class="body">
-            <h3>مؤقت المذاكرة</h3>
-            <p>مؤقت بومودورو يقسّم وقت المذاكرة إلى جلسات تركيز واستراحات، مع قائمة مهام بسيطة تنحفظ في المتصفح.</p>
+            <h3 data-en="Study Timer">مؤقت المذاكرة</h3>
+            <p data-en="A Pomodoro timer that splits study time into focus sessions and breaks, with a simple task list saved in the browser.">مؤقت بومودورو يقسّم وقت المذاكرة إلى جلسات تركيز واستراحات، مع قائمة مهام بسيطة تنحفظ في المتصفح.</p>
             <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <a class="link" href="study.html" target="_blank" rel="noopener">معاينة المشروع</a>
+            <a class="link" href="study.html" target="_blank" rel="noopener" data-en="View project">معاينة المشروع</a>
           </div>
         </article>
         <article class="card project" data-category="web">
-          <div class="thumb" style="--c:#D94F70">
+          <div class="thumb" style="--c:#E0549A">
             <div class="mock">
               <div class="dots"><i></i><i></i><i></i></div>
               <div class="bar1"></div>
               <div class="block"><div class="bar2"></div></div>
               <div class="panels">
-                <div class="panel"><b>SmartPark</b><small>Smart Parking</small></div>
+                <div class="panel"><b>Beauty Salon</b><small>HTML • CSS</small></div>
                 <div class="panel"></div>
               </div>
             </div>
           </div>
           <div class="body">
-            <h3>SmartPark</h3>
-            <p>نظام لإدارة المواقف الجامعية: يعرض للطلاب حالة المواقف ويتيح لهم حجزها، ويحدّث الموظف حالة المواقف، ويدير المسؤول المواقف والمستخدمين.</p>
-            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <a class="link" href="https://smart-park-sdfm.vercel.app/login" target="_blank" rel="noopener">معاينة المشروع</a>
+            <h3 data-en="Beauty Salon Website">موقع صالون تجميل</h3>
+            <p data-en="A beauty salon website showing services, prices and the team, with a page for booking appointments and contact information.">موقع لصالون تجميل يعرض الخدمات والأسعار وفريق العمل، مع صفحة لحجز المواعيد ومعلومات التواصل.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span></div>
+            <a class="link" href="salon.html" target="_blank" rel="noopener" data-en="View project">معاينة المشروع</a>
           </div>
         </article>
       </div>
@@ -175,12 +178,12 @@
 
   <section id="contact">
     <div class="wrap">
-      <h2>التواصل</h2>
+      <h2 data-en="Contact">التواصل</h2>
       <div class="card contact">
-        <p>يسعدني تواصلكم للتعاون في المشاريع الطلابية، أو الهاكاثونات، أو تبادل الخبرات التقنية.</p>
+        <p data-en="I would be glad to hear from you about student projects, hackathons, or exchanging technical experience.">يسعدني تواصلكم للتعاون في المشاريع الطلابية، أو الهاكاثونات، أو تبادل الخبرات التقنية.</p>
         <div class="btns">
-          <a class="btn main" id="mailBtn" href="mailto:saraatiahalmalki@gmail.com">البريد الإلكتروني</a>
-          <button class="btn" id="copyBtn" type="button">نسخ البريد 📋</button>
+          <a class="btn main" id="mailBtn" href="mailto:saraatiahalmalki@gmail.com" data-en="Email">البريد الإلكتروني</a>
+          <button class="btn" id="copyBtn" type="button" data-en="Copy email 📋">نسخ البريد 📋</button>
           <a class="btn" href="https://github.com/saraalmalkii" target="_blank" rel="noopener">GitHub</a>
                     <a class="btn" href="https://www.linkedin.com/in/sara-almalki-02498935b" target="_blank" rel="noopener">LinkedIn</a>
         </div>
@@ -189,7 +192,7 @@
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 ساره عطية المالكي</div></footer>
+<footer><div class="wrap" data-en="© 2026 Sara Atiah Almalki">© 2026 ساره عطية المالكي</div></footer>
 
 <div class="toast" id="toast" role="status">تم نسخ البريد</div>
 
